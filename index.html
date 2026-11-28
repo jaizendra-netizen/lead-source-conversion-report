@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lead-source-conversion-report | OneGTMLab</title>
+<meta name="description" content="PHP CLI and library: funnel conversion by lead source (lead, MQL, SQL, won) from a CSV, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">lead-source-conversion-report</h1>
+<p dir="auto">A small PHP command-line tool and library that shows which lead source turns into pipeline. From a CSV with one row per lead (its source and the<br>
+furthest stage it reached: lead, MQL, SQL or won) it prints the funnel counts and the conversion rate between each stage for every source, plus an ALL row. A lead that<br>
+reached a later stage counts in every earlier one. It starts from the <a href="https://www.onegtmlab.dev/glossary/marketing-qualified-lead">marketing qualified lead</a> handoff and follows<br>
+the lead to a won deal. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/marketing-qualified-lead">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<h2 dir="auto">Install</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">composer require jaizendra-netizen/lead-source-conversion-report</pre></div>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">source</span><span class="pl-k">,</span><span class="pl-en">stage</span>
+<span class="pl-s">linkedin</span><span class="pl-k">,</span><span class="pl-s">lead</span>
+<span class="pl-s">linkedin</span><span class="pl-k">,</span><span class="pl-s">mql</span>
+<span class="pl-s">linkedin</span><span class="pl-k">,</span><span class="pl-s">sql</span>
+<span class="pl-s">linkedin</span><span class="pl-k">,</span><span class="pl-s">won</span>
+<span class="pl-s">referral</span><span class="pl-k">,</span><span class="pl-s">won</span>
+<span class="pl-s">referral</span><span class="pl-k">,</span><span class="pl-s">sql</span>
+<span class="pl-s">webinar</span><span class="pl-k">,</span><span class="pl-s">lead</span>
+<span class="pl-s">webinar</span><span class="pl-k">,</span><span class="pl-s">lead</span>
+<span class="pl-s">webinar</span><span class="pl-k">,</span><span class="pl-s">mql</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">vendor/bin/source-conversion leads.csv</pre></div>
+<pre class="notranslate"><code class="notranslate">source          leads   mql   sql   won  lead&gt;mql  mql&gt;sql  sql&gt;won  lead&gt;won
+linkedin            4     3     2     1     75.0%    66.7%    50.0%     25.0%
+referral            2     2     2     1    100.0%   100.0%    50.0%     50.0%
+webinar             3     1     0     0     33.3%     0.0%      n/a      0.0%
+ALL                 9     6     4     2     66.7%    66.7%    50.0%     22.2%
+</code></pre>
+<p dir="auto">A rate with nothing to divide by shows <code class="notranslate">n/a</code>. An unknown stage, a missing column or an unreadable file stops with <code class="notranslate">error: ...</code> and exit code 1; no arguments prints usage<br>
+and exits 2. A blank source is reported as <code class="notranslate">(blank)</code>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php tests/run.php</pre></div>
+<p dir="auto">MIT licence.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/lead-source-conversion-report">github.com/jaizendra-netizen/lead-source-conversion-report</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "lead-source-conversion-report",
+  "description": "PHP CLI and library: funnel conversion by lead source (lead, MQL, SQL, won) from a CSV, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
