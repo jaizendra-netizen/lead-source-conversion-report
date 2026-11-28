@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../src/SourceConversion.php';
+
+use OneGTMLab\SourceConversion\SourceConversion;
+
+$args = array_slice($argv, 1);
+if ($args === [] || in_array($args[0], ['-h', '--help'], true)) {
+    fwrite(STDERR, "usage: source-conversion leads.csv   (columns: source, stage; stage is lead, mql, sql or won)\nMore: https://www.onegtmlab.dev/glossary/marketing-qualified-lead\n");
+    exit(2);
+}
+$csv = @file_get_contents($args[0]);
+if ($csv === false) {
+    fwrite(STDERR, "error: cannot read {$args[0]}\n");
+    exit(1);
+}
+try {
+    echo SourceConversion::report(SourceConversion::fromCsv($csv));
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, 'error: ' . $e->getMessage() . "\n");
+    exit(1);
+}
